@@ -3761,9 +3761,9 @@
     const FAILED_ATTEMPTS_KEY = 'SAD_FAILED_ATTEMPTS_V2';
 
     // Hashes SHA-256 per defecte:
-    // PIN Alumne: SAD2026
+    // PIN Alumne (hash SHA-256)
     const DEFAULT_STUDENT_HASH = '467def47a6f7c95e46c4f55071fb0e4df05d7b29c0613c6a0e8ac5c161a554c7';
-    // Clau Mestra Admin: AdminSAD2026!
+    // Clau Mestra Admin (hash SHA-256)
     const DEFAULT_ADMIN_HASH = 'f6c664b7396be0ccb218ec4452fec4376a03dbbd62bf5cb20764ca046204a79b';
     const DEFAULT_MAINT_MSG = "El Simulador SAD es troba actualment desactivat per manteniment o fora d'horari lectiu. Contacta amb la coordinació docent per a més informació.";
 
@@ -4187,7 +4187,7 @@
     }
 
     function resetSecurityDefaults() {
-      if (confirm("Vols restablir el PIN d'alumnes (SAD2026) i la Clau Mestra (AdminSAD2026!) originals?")) {
+      if (confirm("Vols restablir el PIN d'alumnes i la Clau Mestra originals?")) {
         localStorage.removeItem(SEC_STORAGE_KEY);
         localStorage.removeItem(SEC_LOCAL_POWER_KEY);
         currentSystemActive = true;
@@ -4224,12 +4224,14 @@
     function downloadStatusJson() {
       const text = generateStatusJsonContent();
       const blob = new Blob([text], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = 'status.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     
